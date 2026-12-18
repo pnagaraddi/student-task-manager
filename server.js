@@ -510,6 +510,48 @@ app.put("/api/tasks/:id", (req, res) => {
     }
 });
 
+// Delete one task belonging to the currently logged-in student
+app.delete("/api/tasks/:id", (req, res) => {
+    try {
+        // 1. Check that the user is logged in using the server session
+        if (!req.session.userId) {
+            return res.status(401).json({
+                message: "Not authenticated. Please log in."
+            });
+        }
+
+        // 2. Read and validate the task ID from the URL (:id)
+        const taskId = Number(req.params.id);
+        if (!Number.isInteger(taskId) || taskId <= 0) {
+            return res.status(400).json({
+                message: "Invalid task ID. Please provide a positive integer."
+            });
+        }
+
+        // 3. Delete the task only if both task ID and user_id match
+        const result = db
+            .prepare("DELETE FROM Tasks WHERE id = ? AND user_id = ?")
+            .run(taskId, req.session.userId);
+
+        // 4. If no row was deleted, the task doesn't exist or belongs to another user
+        if (result.changes === 0) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        // 5. Confirm successful deletion
+        return res.status(200).json({
+            message: "Task deleted successfully!"
+        });
+    } catch (error) {
+        console.error("Error deleting task:", error);
+        return res.status(500).json({
+            message: "Server error while deleting task."
+        });
+    }
+});
+
 // Start the server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
