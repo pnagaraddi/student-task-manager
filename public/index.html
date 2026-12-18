@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager - Login & Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <h1 class="app-title">Student Task Manager</h1>
+        <p class="app-subtitle">Organize your coursework and daily tasks</p>
+
+        <!-- Login and Register Tabs -->
+        <div class="tab-buttons">
+            <button type="button" id="showLoginTab" class="tab-btn active">Login</button>
+            <button type="button" id="showRegisterTab" class="tab-btn">Register</button>
+        </div>
+
+        <!-- Status / Error Message Box -->
+        <div id="authMessage" class="message hidden" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="registerForm" class="hidden">
+            <div class="form-group">
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName" placeholder="Alice Johnson" required>
+            </div>
+            <div class="form-group">
+                <label for="registerEmail">Email</label>
+                <input type="email" id="registerEmail" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="registerPassword">Password (at least 8 characters)</label>
+                <input type="password" id="registerPassword" minlength="8" placeholder="At least 8 characters" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
+
